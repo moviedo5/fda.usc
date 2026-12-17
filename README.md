@@ -10,7 +10,7 @@ pkgdown::build_site()
 
 [![CRAN\_Status\_Badge](https://www.r-pkg.org/badges/version/fda.usc)](https://cran.r-project.org/package=fda.usc)
 [![Licence](https://img.shields.io/badge/licence-GPL--2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.en.html)
-[![](https://cranlogs.r-pkg.org/badges/fda.usc)](https://cran.r-project.org/package=fda.usc)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/fda.usc)](https://cran.r-project.org/package=fda.usc)
 
 ## Package overview
 
@@ -45,16 +45,31 @@ For issues, bugs, feature requests etc. please use the [Github
 Issues](https://github.com/moviedo5/fda.usc/issues). Input is always
 welcome.
 
+<!--
 ## Documentation
 
 A hands on introduction to  can be found in the reference
 [vignette](https://www.jstatsoft.org/article/view/v051i04/).
 
 Details on specific functions are in the [reference
-manual](docs/fda.usc-manual.pdf).
+manual](docs/fda.usc-manual.pdf). para evitar subirlo a mano, ahora con el pagedown ya no hace falta el PDF
 
 Cheatsheet [fda.usc reference
 card](https://zenodo.org/record/3386752/files/RefCard_fda.usc_v1.pdf?download=1).
+-->
+
+## Documentation
+
+A hands-on introduction to fda.usc can be found in the
+[JSS paper](https://www.jstatsoft.org/article/view/v051i04/) (Febrero-Bande and Oviedo de la Fuente, 2012).
+
+Details on specific functions are in the
+[reference manual](https://cran.r-project.org/web/packages/fda.usc/fda.usc.pdf)
+and on the [package website](https://moviedo5.github.io/fda.usc/reference/).
+
+Cheatsheet: [fda.usc reference card](https://zenodo.org/record/3386752/files/RefCard_fda.usc_v1.pdf?download=1)
+(2019; some functions have been renamed since then, e.g. `min.basis()` is now `optim.basis()`
+and `anova.onefactor()` is now `fanova.onefactor()`).
 
 ## References
 

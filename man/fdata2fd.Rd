@@ -19,7 +19,7 @@ fdata2fd(
 \item{type.basis}{Type of basis. A function \code{create."type.basis".basis}
 must exists. By default, \code{bspline} basis is used.}
 
-\item{nbasis}{Number of basis which is used in \code{create.basis} function.}
+\item{nbasis}{Number of elements of the basis which is used in \code{create.basis} function.}
 
 \item{nderiv}{Order of derivation which is used in \code{deriv.fd} function
 (optional).}

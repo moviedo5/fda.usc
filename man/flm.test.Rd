@@ -47,7 +47,7 @@ methods:
  \item \code{"pls"}: If \code{p} is given, \eqn{\beta}{\beta} is estimated by \code{\link{fregre.pls}}. Otherwise, an optimum \code{p} is chosen using \code{\link{fregre.pls.cv}} and the \code{"SICc"} criteria. 
  This is the default argument as it has been checked empirically that provides a good balance between the performance of the test and the estimation of \eqn{\beta}{\beta}.
  \item \code{"basis"}: If \code{p} is given, \eqn{\beta}{\beta} is estimated by \code{\link{fregre.basis}}. Otherwise, an optimum \code{p} is chosen using \code{\link{fregre.basis.cv}} and the \code{"GCV.S"} criteria. In these functions, the same basis for the arguments \code{basis.x} and \code{basis.b} is considered.
- The type of basis used will be the given by the argument \code{type.basis} and must be one of the class of \code{create.basis}. Further arguments passed to \code{\link{create.basis}} (not \code{rangeval} that is taken as the \code{rangeval} of \code{X.fdata}), can be passed throughout \code{\dots}.
+ The type of basis used will be the given by the argument \code{type.basis} and must be one of the class of \code{create.basis}. Further arguments passed to \code{\link[fda]{create.basis}} (not \code{rangeval} that is taken as the \code{rangeval} of \code{X.fdata}), can be passed throughout \code{\dots}.
 }}
 
 \item{p}{Number of elements of the basis considered. If it is not given, an optimal \code{p} will be chosen using a specific criteria (see \code{est.method} and \code{type.basis} arguments).}
@@ -61,7 +61,7 @@ methods:
   \item \code{"pc"}: \code{p} must be given. Expresses the functional process in a basis of \code{p} principal components.
   \item \code{"pls"}: \code{p} must be given. Expresses the functional process in a basis of \code{p} partial least squares.
   }
- Although other basis types supported by \code{\link{create.basis}} are possible, \code{"bspline"} and \code{"fourier"} are recommended. Other basis types may cause incompatibilities.
+ Although other basis types supported by \code{\link[fda]{create.basis}} are possible, \code{"bspline"} and \code{"fourier"} are recommended. Other basis types may cause incompatibilities.
  \item Composite hypothesis. This argument is only used when \if{latex}{\cr}\code{est.method="basis"} and, in this case, it specifies the type of basis used in the basis estimation method of the functional parameter. Again, basis
  \code{"bspline"} and \code{"fourier"} are recommended, as other basis types may cause incompatibilities.
  }}
@@ -80,7 +80,7 @@ lower or equal to \code{B}.}
 \item{G}{Number of projections used to compute the trajectories of the process
 \eqn{R_n(\cdot)}{R_n(.)} by Monte Carlo.}
 
-\item{\dots}{Further arguments passed to \code{\link{create.basis}}.}
+\item{\dots}{Further arguments passed to \code{\link[fda]{create.basis}}.}
 }
 \value{
 An object with class \code{"htest"} whose underlying structure is a list containing 

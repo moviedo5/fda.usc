@@ -152,9 +152,6 @@ fregre.pc=function (fdataobj, y, l =NULL,lambda=0,P=c(0,0,1),
   }
   if (lambda>0) {
     xmean <- pc$mean
-    d <- pc$newd[l]
-    D <- diag(d)
-    diagJ <- diag(J)
     #    lenrn <- length(rn)
     scores <- cbind(rep(1,n),pc$coefs[,l])
     order.deriv <- 0     
@@ -186,7 +183,7 @@ fregre.pc=function (fdataobj, y, l =NULL,lambda=0,P=c(0,0,1),
     beta.est$data  <-  matrix(as.numeric(beta.est$data),nrow=1)
     e <- y-yp
     rdf <- n-df
-    sr2 <- sum(e^2)/ rdf
+    sr2 <- sum(weights*e^2)/ rdf
     r2 <- 1 - sum(e^2)/sum(ycen^2)
     r2.adj<- 1 - (1 - r2) * ((n -    1)/ rdf)
     #    GCV <- sum(e^2)/(n - df)^2
@@ -231,10 +228,10 @@ fregre.pc=function (fdataobj, y, l =NULL,lambda=0,P=c(0,0,1),
     #    S=solve(t(Z)%*%W%*%Z)    
     S <- t(Z)%*%W%*%Z
     S <- Minverse(S) 
-    H <- Z%*%S%*%t(Z)
+    H <- Z%*%S%*%t(Z)%*%W
     e <- object.lm$residuals
     df <- fdata.trace(df)#n- object.lm$df
-    sr2 <- sum(e^2)/(n - df)
+    sr2 <- sum(weights*e^2)/(n - df)
     Vp <- sr2*S 
     r2 <- 1 - sum(e^2)/sum(ycen^2)
     #     r2.adj<- 1 - (1 - r2) * ((n -    1)/(n-df))
@@ -822,7 +819,7 @@ fregre.pc.cv = function (fdataobj, y, kmax=8,lambda=0,P=c(0,0,1),criteria = "SIC
             pc2$l <- pc$l[c1[, j]]
             out = fregre.pc(pc2, y,l=c1[, j],lambda=lambda[r],P=P,weights=weights,...)
             ck<-n-out$df.residual
-            s2 <- sum(out$residuals^2)/n
+            s2 <- sum(weights*out$residuals^2)/sum(weights)
             cv.AIC[j]<-switch(criteria,
                               "AIC"=log(s2) + 2 * (ck)/n,
                               "AICc"=log(s2) + 2 * (ck)/(n - ck - 2),
@@ -892,9 +889,9 @@ fregre.pc.cv = function (fdataobj, y, kmax=8,lambda=0,P=c(0,0,1),criteria = "SIC
               pc2$l<-pcl[[i]]$l[c1[,j]]
               out = fregre.pc(pc2,y[-i],l=c1[,j],weights=weights[-i],...) #####
               ck<-n-out$df.residual
-              residuals2[i] <- ((y[i] - predict(out,fdataobj[i,]))/(n-ck))^2
+              residuals2[i] <- weights[i]*((y[i] - predict(out,fdataobj[i,]))/(n-ck))^2
             }
-            cv.AIC[j] <-sum(residuals2)/n
+            cv.AIC[j] <-sum(residuals2)/sum(weights)
           }
           if (!sequen){
             min.AIC = min(cv.AIC)

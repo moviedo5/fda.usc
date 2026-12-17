@@ -11,7 +11,7 @@
 #' Martens and Naes (1989).
 #' 
 #' @aliases fdata2pls 
-#' @param fdataobj \code{\link{fdata}} class object.
+#' @param fdataobj An \code{\link{fdata}} object or a numeric matrix with one curve per row.
 #' @param y Scalar response with length \code{n}.
 #' @param ncomp The number of components to include in the model.
 #' @param lambda Amount of penalization. Default value is 0, i.e. no
@@ -68,7 +68,7 @@
 #' @export
 fdata2pls<-function(fdataobj, y, ncomp = 2,lambda = 0,
                     P=c(0,0,1), norm = TRUE,...) {
-  if (!is.fdata(fdataobj)) fdataobj<-fdataobj(fdataobj)
+  if (!is.fdata(fdataobj)) fdataobj <- fdata(fdataobj)
   C <- match.call()
   # X <- fdataobj$data
   # tt <- fdataobj[["argvals"]]
@@ -345,7 +345,7 @@ mplsr <- function(X, Y, ncomp = 2, lambda=0, P=c(0,0,1),...)
 #' @aliases fdata2pc 
 #' @param fdataobj \code{\link{fdata}} class object.
 #' @param ncomp Number of principal components.
-#' @param norm =TRUE the norm of eigenvectors \code{(rotation)} is 1.
+#' @param norm Retained for compatibility and ignored. The eigenfunctions have unit L2 norm.
 #' @param lambda Amount of penalization. Default value is 0, i.e. no
 #' penalization is used.
 #' @param P If P is a vector: coefficients to define the penalty matrix object.
@@ -408,6 +408,11 @@ fdata2pc<-function (fdataobj,  ncomp = 2, norm = TRUE,lambda=0,P=c(0,0,1),...)
   n <- dimx[1]
   J <- dimx[2]
   Jmin <- min(c(J, n))
+  ncomp.max <- min(n - 1, J)
+  if (ncomp > ncomp.max) {
+    warning("ncomp (", ncomp, ") is greater than min(n - 1, length(argvals)); ncomp = ", ncomp.max, " is used")
+    ncomp <- ncomp.max
+  }
   if (lambda>0) {
     if (is.vector(P))  {     P<-P.penalty(tt,P)          }
     #     else {
@@ -420,7 +425,7 @@ fdata2pc<-function (fdataobj,  ncomp = 2, norm = TRUE,lambda=0,P=c(0,0,1),...)
   }
 
   # Get integration weights
-  w <- apply(diag(nrow = J), 1, \(y) {
+  w <- apply(diag(nrow = J), 1, function(y) {
     int.simpson2(tt, y, equi = argvals.equi(tt), ...)
   }) # quadrature weights vector
   sqrt.W <- diag(sqrt(w))
@@ -436,7 +441,7 @@ fdata2pc<-function (fdataobj,  ncomp = 2, norm = TRUE,lambda=0,P=c(0,0,1),...)
 #                                  ylab = "rotation"))
 #  scores <- matrix(0, ncol = J, nrow = n)
   l <- 1:ncomp
-  scores <- sqrt.n_1 * u[, l, drop = FALSE] %*% diag(d[l])
+  scores <- sqrt.n_1 * u[, l, drop = FALSE] %*% diag(d[l], nrow = length(l))
   colnames(scores) <- paste0("PC", l) # cambiar ncomp a Jmin si se devuelven todos
 
   vs <- fdata(

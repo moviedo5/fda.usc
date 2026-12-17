@@ -19,8 +19,7 @@
 #' one window, by default. If \code{ask}=TRUE, draw each graph in a window,
 #' waiting to confirm.
 #' 
-#' @aliases summary.fregre.fd  summary.fregre.lm plot.summary.lm
-#' summary.fregre.igls print.fregre.igls  print.fregre.plm print.fregre.fd
+#' @aliases summary.fregre.fd summary.fregre.lm plot.summary.lm summary.fregre.igls print.fregre.igls print.fregre.plm print.fregre.fd
 #' @param object Estimated by functional regression, \code{fregre.fd} object.
 #' @param times.influ Limit for detect possible infuence curves.
 #' @param times.sigma Limit for detect possible oultiers or atypical curves.

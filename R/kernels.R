@@ -8,8 +8,7 @@
 #' Kernel: \code{IKer.tri}\cr \tab Integrate Quartic Kernel:
 #' \code{IKer.quar}\cr \tab Integrate Uniform Kernel: \code{IKer.unif}\cr }
 #' 
-#' @aliases Kernel.integrate IKer.norm IKer.cos IKer.epa IKer.tri IKer.tri
-#' IKer.quar IKer.unif
+#' @aliases Kernel.integrate IKer.norm IKer.cos IKer.epa IKer.tri IKer.quar IKer.unif
 #' @param u data
 #' @param Ker Type of Kernel. By default normal kernel.
 #' @param a Lower limit of integration.

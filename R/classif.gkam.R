@@ -86,7 +86,7 @@ classif.gkam=function(formula,data, weights = "equal", family = binomial(),
   C<-match.call()
   a<-list()
   mf <- match.call(expand.dots = FALSE)
-  m <- match(c("formula","family","data","weigths","par.metric","par.np","offset","control"), names(mf),0L)
+  m <- match(c("formula","family","data","weights","par.metric","par.np","offset","control"), names(mf),0L)
   tf <- terms.formula(formula)
   terms <- attr(tf, "term.labels")
   nt <- length(terms)
@@ -141,7 +141,7 @@ classif.gkam=function(formula,data, weights = "equal", family = binomial(),
       newdata<-subset(newdata,i2a2)
       class(newdata)<-c("list")
       a[[ivot]]<-fregre.gkam(formula,family=family,data=newdata
-                , weigths=weights[i2a2], par.metric=par.metric
+                , weights=weights[i2a2], par.metric=par.metric
                 ,par.np=par.np,offset=offset,control=control,...)
       prob.log <- a[[ivot]]$fitted.values  > prob
       votos[i2a2, cvot[1,ivot]] <- votos[i2a2, cvot[1,ivot]] + as.numeric(prob.log)
@@ -157,7 +157,7 @@ classif.gkam=function(formula,data, weights = "equal", family = binomial(),
       newy<-ifelse(igroup, 1, 0)
       weights0 <- weights
       newdata$df[response]<-newy
-      a[[i]]<-fregre.gkam(formula,family=family,data=newdata,weigths=weights0
+      a[[i]]<-fregre.gkam(formula,family=family,data=newdata,weights=weights0
                       ,par.metric=par.metric,par.np=par.np
                       ,offset=offset,control=control,...)
       prob.group[,i]<-a[[i]]$fitted.values

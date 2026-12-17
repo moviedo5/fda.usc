@@ -13,8 +13,7 @@
 #' Kernel: \code{AKer.tri}\cr \tab Asymmetric Quartic Kernel:
 #' \code{AKer.quar}\cr \tab Asymmetric Uniform Kernel: \code{AKer.unif}\cr }
 #' 
-#' @aliases AKer.norm AKer.cos AKer.epa AKer.tri AKer.tri AKer.quar AKer.unif
-#' Kernel.asymmetric
+#' @aliases AKer.norm AKer.cos AKer.epa AKer.tri AKer.quar AKer.unif Kernel.asymmetric
 #' @param type.Ker Type of asymmetric metric kernel, by default asymmetric
 #' normal kernel.
 #' @param u Data.

@@ -67,7 +67,7 @@ CV.S=function (y, S, W = NULL, trim = 0, draw = FALSE, metric = metric.lp, ...) 
         y.est = t(S %*% y2)
         y.est <- fdata(y.est, y$argvals, y$rangeval, y$names)
         #e <- (      y - y.est)/(1-diag(S))
-        e <- fdata(sweep((y - y.est)$data,2,1-diag(S),"%/%"), y$argvals, y$rangeval, y$names)
+        e <- fdata(sweep((y - y.est)$data,2,1-diag(S),"/"), y$argvals, y$rangeval, y$names)
         ee <- norm.fdata(e, metric = metric, ...)^2
         if (trim > 0) {
             e.trunc = quantile(ee, probs = (1 - trim), na.rm = TRUE, type = 4)
@@ -91,7 +91,7 @@ CV.S=function (y, S, W = NULL, trim = 0, draw = FALSE, metric = metric.lp, ...) 
             l <- which(abs(ee) <= e.trunc)
             res = mean(diag(W)[l] * e[l]^2)
         }
-        res = mean(diag(W) * e^2)
+        else res = mean(diag(W) * e^2)
     }
     if (is.nan(res))    res = Inf
     return(res)

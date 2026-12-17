@@ -31,8 +31,7 @@
 #' functional principal components basis (see \code{\link{create.pc.basis}} or
 #' \link[fda]{pca.fd}) the argument \code{basis.b} is ignored.
 #' 
-#' @aliases classif.rpart classif.nnet classif.randomForest classif.cv.glmnet
-#' classif.svm classif.ksvm classif.naiveBayes classif.lda classif.qda classif.multinom
+#' @aliases classif.rpart classif.nnet classif.randomForest classif.cv.glmnet classif.svm classif.ksvm classif.naiveBayes classif.lda classif.qda classif.multinom
 #' @param formula an object of class \code{formula} (or one that can be coerced
 #' to that class): a symbolic description of the model to be fitted. The
 #' details of model specification are given under \code{Details}.

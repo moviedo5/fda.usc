@@ -149,5 +149,4 @@ Garcia-Portugues \email{eduardo.garcia@usc.es} and STAPH group
 
 \emph{Maintainer:} Manuel Oviedo de la Fuente \email{manuel.oviedo@udc.es}
 }
-\keyword{"_PACKAGE"}
 \keyword{package}

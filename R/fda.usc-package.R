@@ -143,5 +143,5 @@
 #' \doi{10.18637/jss.v051.i04}
 #' @keywords package
 # @docType package
-#' "_PACKAGE"
+# "_PACKAGE"
 NULL

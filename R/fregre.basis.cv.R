@@ -228,12 +228,11 @@ fregre.basis.cv <- function(fdataobj,y,basis.x=NULL,basis.b=NULL,
        C<-Cfou[[nb.x]]
        # Cm<-Cmfou[[nb.x]] # viejo
        J<-inprod(basis.x[[nb.x]],basis.b[[nb.y]])        
-  	   Z=C%*%J
+  	   Z=cbind(1,C%*%J)
        # Z=cbind(rep(1,len=n),Z)
   	   if (any(lambda!=0)) {
-         # R=diag(0,ncol= basis.b[[nb.y]]$nbasis+1,nrow=basis.b[[nb.y]]$nbasis+1)
-         # R[-1,-1]<-eval.penalty(basis.b[[nb.y]],Lfdobj)
-  	     R=diag(0,ncol= basis.b[[nb.y]]$nbasis,nrow=basis.b[[nb.y]]$nbasis)
+         R <- diag(0, basis.b[[nb.y]]$nbasis + 1)
+         R[-1, -1] <- eval.penalty(basis.b[[nb.y]], Lfdobj)
          }
        else R=0
        for (k in 1:lenlambda) {
@@ -244,6 +243,7 @@ fregre.basis.cv <- function(fdataobj,y,basis.x=NULL,basis.b=NULL,
         Cinv<-Minverse(Sb)
          Sb2=Cinv%*%t(Z)%*%W
          par.CV$S <-Z%*%Sb2
+         par.CV$W <- W
          par.CV$y<-y
          gcv[nb.x,nb.y,k]<- do.call(type.CV,par.CV)
          if ((gcv[nb.x,nb.y,k]+tol) < pr) {
@@ -274,15 +274,15 @@ fregre.basis.cv <- function(fdataobj,y,basis.x=NULL,basis.b=NULL,
       rownames(b.est)[1]<- "(Intercept)"
        # codigo viejo
       #beta.est2=fd(b.est2[-1,1]*diff(rtt),basis.b)
-      beta.est=fd(b.est[,1],basis.b.opt) # nuevo
+      beta.est=fd(b.est[-1,1],basis.b.opt) # nuevo
       
-      beta.est=fd(b.est[,1],basis.b.opt)
+      beta.est=fd(b.est[-1,1],basis.b.opt)
       a.est=b.est[1,1]
       e=drop(y)-drop(yp)
       names(e)<-rownames(x)
       df=sum(diag(S))
 #      df=basis.b.opt$nbasis+1
-      sr2=sum(e^2)/(n-df)
+      sr2=sum(weights*e^2)/(n-df)
       Vp<-sr2*Cinv.opt    
       r2=1-sum(e^2)/sum(ycen^2)
       object.lm=list()
@@ -294,7 +294,7 @@ fregre.basis.cv <- function(fdataobj,y,basis.x=NULL,basis.b=NULL,
       object.lm$rank <- df
       object.lm$df.residual<-n-df
       vfunc=call[[2]]
-      colnames(Z.opt) <-  paste(vfunc,".",basis.b.opt$names, sep = "")
+      colnames(Z.opt) <-  c("(Intercept)",paste(vfunc,".",basis.b.opt$names, sep = ""))
       #colnames(Z.opt)[1]="(Intercept)"
       vcov2=sr2*Cinv.opt
       std.error=sqrt(diag(vcov2))

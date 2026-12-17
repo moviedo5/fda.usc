@@ -22,7 +22,7 @@ rtt<-fdataobj[["rangeval"]]
 #        ans<-apply(d,1,sum)
         ans<-rowSums(d)
         rid<-rank(ans,ties.method="first")
-        bmuestra.trim<-bmuestra[rid>=floor(trim*n),]
+        bmuestra.trim<-bmuestra[rid>floor(trim*n),]
         for (j in 1:(n-floor(trim*n)))
         {aux[j]<-metric.lp(bmuestra.trim[j,][["data"]]/auxdt,auxmean[["data"]]/auxdt,...)}
         maximos[i]<-as.numeric(max(aux))

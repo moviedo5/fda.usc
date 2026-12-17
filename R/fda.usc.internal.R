@@ -1,9 +1,5 @@
 #' @name fda.usc.internal
-#' @aliases [.fdata [.fdist +.fdata -.fdata *.fdata /.fdata c.fdata ==.fdata 
-#' !=.fdata dim.fdata  ncol.fdata nrow.fdata  NROW.fdata NCOL.fdata length.fdata
-#' *.fdata ^.fdata argvals rangeval missing.fdata omit.fdata omit2.fdata
-#' is.na.fdata anyNA.fdata count.na.fdata colnames.fdata rownames.fdata argvals
-#' rangeval trace.matrix fdata.trace argvals.equi unlist_fdata
+#' @aliases [.fdata [.fdist +.fdata -.fdata *.fdata /.fdata c.fdata ==.fdata !=.fdata dim.fdata ncol.fdata nrow.fdata NROW.fdata NCOL.fdata length.fdata ^.fdata argvals rangeval missing.fdata omit.fdata omit2.fdata is.na.fdata anyNA.fdata count.na.fdata colnames.fdata rownames.fdata trace.matrix fdata.trace argvals.equi unlist_fdata
 
 #' @title  fda.usc internal functions
 
@@ -426,6 +422,7 @@ invisible(fdataobj)
 #####################
 #' @rdname fda.usc.internal
 #' @export
+#' @export is.na.fdata
 is.na.fdata <- function(x){
   if (inherits(x,"fdata")) apply(x$data,1,anyNA)
   else warning("No fda.usc class object")

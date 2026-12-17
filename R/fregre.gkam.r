@@ -50,7 +50,7 @@
 #' \item \code{deviance}: Scalar response. 
 #' \item \code{aic}: Functional explanatory data.
 #' \item \code{null.deviance}: Non functional explanatory data. 
-#' \item \code{iter}: Distance matrix between curves. 
+#' \item \code{iter}: Number of fitting iterations performed. 
 #' \item \code{w}: Beta coefficient estimated.
 #' \item \code{eqrank}: List that containing the variables in the model.
 #' \item \code{prior.weights}: Asymmetric kernel used. 

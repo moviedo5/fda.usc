@@ -78,7 +78,7 @@ pred2meas(yobs, ypred, measure = "RMSE")
 }
 }
 \seealso{
-Other performance: 
-\code{\link{weights4class}()}
+Other performance:
+\code{\link[=weights4class]{weights4class()}}
 }
 \concept{performance}

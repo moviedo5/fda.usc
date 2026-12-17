@@ -229,6 +229,7 @@ export(int.simpson2)
 export(is.fdata)
 export(is.ldata)
 export(is.mfdata)
+export(is.na.fdata)
 export(kmeans.center.ini)
 export(kmeans.fd)
 export(ldata)
@@ -308,35 +309,39 @@ import(splines)
 import(stats)
 import(utils)
 importFrom(doParallel,registerDoParallel)
-importFrom(foreach,"%dopar%")
-importFrom(foreach,foreach)
-importFrom(foreach,getDoParName)
-importFrom(foreach,getDoParRegistered)
-importFrom(foreach,getDoParVersion)
-importFrom(foreach,getDoParWorkers)
-importFrom(foreach,registerDoSEQ)
-importFrom(foreach,setDoPar)
-importFrom(foreach,setDoSeq)
-importFrom(graphics,abline)
-importFrom(graphics,boxplot)
-importFrom(graphics,contour)
-importFrom(graphics,curve)
-importFrom(graphics,filled.contour)
-importFrom(graphics,image)
-importFrom(graphics,legend)
-importFrom(graphics,lines)
-importFrom(graphics,matlines)
-importFrom(graphics,pairs)
-importFrom(graphics,par)
-importFrom(graphics,persp)
-importFrom(graphics,plot)
-importFrom(graphics,points)
-importFrom(graphics,polygon)
-importFrom(graphics,rect)
-importFrom(graphics,rug)
-importFrom(graphics,stars)
-importFrom(graphics,text)
-importFrom(graphics,title)
+importFrom(foreach,
+  "%dopar%",
+  foreach,
+  getDoParName,
+  getDoParRegistered,
+  getDoParVersion,
+  getDoParWorkers,
+  registerDoSEQ,
+  setDoPar,
+  setDoSeq
+)
+importFrom(graphics,
+  abline,
+  boxplot,
+  contour,
+  curve,
+  filled.contour,
+  image,
+  legend,
+  lines,
+  matlines,
+  pairs,
+  par,
+  persp,
+  plot,
+  points,
+  polygon,
+  rect,
+  rug,
+  stars,
+  text,
+  title
+)
 importFrom(iterators,icount)
 importFrom(kSamples,ad.test)
 useDynLib(fda.usc, .registration = TRUE)

@@ -48,5 +48,5 @@ is.ldata(mdat)
 class(mdat)
 plot(mdat[[1]])
 plot(mdat[[2]]) 
-plot(mdat)
+plot(mdat, var.name="Fat")
 }

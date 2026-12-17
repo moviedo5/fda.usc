@@ -7,7 +7,7 @@
 fdata2pls(fdataobj, y, ncomp = 2, lambda = 0, P = c(0, 0, 1), norm = TRUE, ...)
 }
 \arguments{
-\item{fdataobj}{\code{\link{fdata}} class object.}
+\item{fdataobj}{An \code{\link{fdata}} object or a numeric matrix with one curve per row.}
 
 \item{y}{Scalar response with length \code{n}.}
 

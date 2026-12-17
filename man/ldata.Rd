@@ -66,7 +66,7 @@ data(tecator)
 ab0 <- tecator$absorp.fdata
 ab1 <- fdata.deriv(ab0)
 ab2 <- fdata.deriv(ab0,nderiv=2)
-ldat<-ldata(tecator$y,ab1=ab1,ab2=ab2)
+ldat<-ldata(df=tecator$y,ab1=ab1,ab2=ab2)
 is.ldata(ldat)
 class(ldat)
 plot(ldat[[1]])

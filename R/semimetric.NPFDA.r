@@ -44,8 +44,7 @@
 #' \deqn{d_{hshift}\left(X_1,X_2\right)=\min_{h\in\left[-mh,mh\right]}d_2(X_1(t),X_2(t+h))}
 #' where \eqn{mh} is the maximum horizontal shifted allowed.
 #' 
-#' @aliases semimetric.NPFDA semimetric.deriv semimetric.fourier
-#' semimetric.hshift semimetric.mplsr semimetric.pca
+#' @aliases semimetric.NPFDA semimetric.deriv semimetric.fourier semimetric.hshift semimetric.mplsr semimetric.pca
 #' @param fdata1 Functional data 1 or curve 1. \code{DATA1} with dimension
 #' (\code{n1} x \code{m}), where \code{n1} is the number of curves and \code{m}
 #' are the points observed in each curve.

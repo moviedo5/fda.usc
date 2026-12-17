@@ -62,7 +62,7 @@ S.LLR<-function (tt, h, Ker = Ker.norm,w=NULL,cv=FALSE)
     if (ncol(tt)!=nrow(tt)) {
       if (ncol(tt)==1) {
          tt=as.vector(tt)
-         tt=abs(outer(tt,tt, "-"))
+         tt=outer(tt,tt, "-")
          }
 #      else stop("Error: incorrect arguments passed")
     }}
@@ -71,14 +71,13 @@ S.LLR<-function (tt, h, Ker = Ker.norm,w=NULL,cv=FALSE)
  if (cv)  diag(tt)=Inf
  k=Ker(tt/h)
  if (cv)   diag(k)=0
+ if (!is.null(w)) k<-sweep(k,2,rep_len(w,ncol(k)),FUN="*")
 # S1=apply(k*tt,1,sum,na.rm=TRUE)
 # S2=apply(k*(tt^2),1,sum,na.rm=TRUE)
  S1=rowSums(k*tt,na.rm=TRUE)
  S2=rowSums(k*(tt^2),na.rm=TRUE)
  b=k*(S2-tt*S1)
  if (cv)   diag(b)=0
-if (is.null(w)) w<-rep(1,nrow(b))
- b<-sweep(b,1,w,FUN="*")
 # res =b/apply(b,1,sum,na.rm=TRUE)
  res =b/rowSums(b,na.rm=TRUE)
 return(res)}
@@ -91,17 +90,17 @@ S.LPR <- function (tt, h, p=1, Ker = Ker.norm, w = NULL, cv = FALSE)
     if (ncol(tt) != nrow(tt)) {
       if (ncol(tt) == 1) {
         tt = as.vector(tt)
-        tt=abs(outer(tt,tt, "-")) 
+        tt = outer(tt, tt, "-")
       }
     }
   }
   else if (is.vector(tt)) 
     tt = outer(tt, tt, "-") #tt = abs(outer(tt, tt, "-"))
   else stop("Error: incorrect arguments passed")
-  if (is.null(w)) 
-    w <- rep(1, nrow(tt))
   k = Ker(tt/h)/h	
   if (cv) diag(k) = 0
+  if (!is.null(w)) 
+    k <- sweep(k, 2, rep_len(w, ncol(k)), FUN = "*")
   xx=outer(tt,0:p,function(a,b) a^b)
   # xx=outer(tt/h,0:p,function(a,b) a^b)
   e=matrix(c(1,rep(0,dim(xx)[3]-1)),ncol=1)
@@ -114,7 +113,6 @@ S.LPR <- function (tt, h, p=1, Ker = Ker.norm, w = NULL, cv = FALSE)
   }
   if (cv) 
     diag(S) = 0
-  S <- sweep(S, 1, w, FUN = "*")
   res = S/rowSums(S, na.rm = TRUE)
   return(res)
 }
@@ -123,7 +121,7 @@ S.LPR <- function (tt, h, p=1, Ker = Ker.norm, w = NULL, cv = FALSE)
 #' @rdname S.np
 #' @export 
 S.LCR<-function(tt, h, Ker=Ker.norm, w=NULL, cv=FALSE){
-  res=S.LPR(tt=tt,h=h,p=3,Ker=Ker.norm,w=w,cv=cv)
+  res=S.LPR(tt=tt,h=h,p=3,Ker=Ker,w=w,cv=cv)
   return(res)
 }
 
@@ -172,11 +170,12 @@ S.NW<-function (tt, h=NULL, Ker = Ker.norm,w=NULL,cv=FALSE) {
   else if (is.vector(tt))    tt=abs(outer(tt,tt, "-"))
   else stop("Error: incorrect arguments passed")
   if (is.null(h)) {
-    h=quantile(tt,probs=0.15,na.rm=TRUE)
-    while(h==0) {
-      h=quantile(tt,probs=pp,na.rm=TRUE)
-      pp<-pp+.05
+    for (pp in seq(15, 100, by = 5) / 100) {
+      h <- quantile(tt, probs = pp, na.rm = TRUE)
+      if (h > 0) break
     }
+    # all distances are 0: any h > 0 gives the same weights
+    if (h == 0) h <- 1
   }
   if (cv)  diag(tt)=Inf
   tt2<-data.matrix(sweep(tt,1,h,FUN="/"))

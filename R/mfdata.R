@@ -7,9 +7,7 @@
 #' \item \code{...}  fdata objects of class \code{fdata} with n rows.
 #' }
 #' 
-#' @aliases mfdata c.mfdata  is.mfdata names.mfdata [.mfdata plot.mfdata subset.mfdata
-#' mfdata.cen  mean.mfdata  NCOL.mfdata NROW.mfdata ncol.mfdata nrow.mfdata
-#' Ops.mfdata Math.mfdata Summary.mfdata
+#' @aliases mfdata c.mfdata is.mfdata names.mfdata [.mfdata plot.mfdata subset.mfdata mfdata.cen mean.mfdata NCOL.mfdata NROW.mfdata ncol.mfdata nrow.mfdata Ops.mfdata Math.mfdata Summary.mfdata
 # @param ldata x object of class \code{ldata}
 # @param f index of observations
 # @param drop passed on to respcetive function

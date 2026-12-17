@@ -1,3 +1,83 @@
+# fda.usc 2.2.1
+
+## Changes in behaviour
+
+* `fdata2pc()` computes the principal components with quadrature weights (M.
+  Febrero-Bande): the basis functions are orthonormal in L2, `d` are the square roots
+  of the eigenvalues of the sample covariance operator and the scores are
+  `sqrt(n - 1) * u * d`. Scores and `d` are on a different scale than in 2.2.0 and the
+  argument `norm` is no longer used.
+* `depth.RP()`: the default `nproj` changes from 50 to 20. `depth.RT()`: the default
+  `nproj` changes from 10 to 20.
+* `fdata.bootstrap()` gains the argument `par.metric` to control the metric used to
+  compute the bootstrap confidence ball (`par.metric$metric`, by default `metric.lp`;
+  the remaining components are passed to the metric). The `...` arguments are now
+  passed only to `statistic` and no longer to the metric: code that used `...` to
+  set metric arguments (e.g. `lp`) must now use `par.metric = list(lp = ...)`
+  (pull request #13).
+* `fdata.bootstrap()`: the resample indices and the smoothing noise are drawn in the
+  main process, in the same order as in 2.2.0, so `set.seed()` gives the same resamples
+  as before, also in parallel when `statistic` does not use random numbers. With
+  `smo > 0` the eigendecomposition of the covariance matrix is computed once instead of
+  in every resample. The legend of the plot is placed with `"topleft"`.
+* `fregre.gsam()`: the output component `bsp` is renamed `fix.b` (used by
+  `predict.fregre.gsam()`).
+* `cond.F()`: the description of the arguments `h` and `g` was swapped.
+
+## Bug fixes
+
+* `CV.S()`: with functional response, the deleted residuals used integer division
+  (`%/%`) instead of `/`; with scalar response and `trim > 0` the trimmed criterion was
+  computed and then overwritten by the untrimmed one.
+* `quantile_outliers_trim()` (used by `outliers.depth.trim()`) and `outliers.thres.lrt()`:
+  the trimmed reference sample kept one curve too many (`rid >= ntrim` instead of
+  `rid > ntrim`).
+* `create.pc.basis()`: `fdata.est` is now reconstructed from the scores
+  (`pc$coefs %*% basis`); with the current `fdata2pc()` it was scaled by
+  `1/sqrt(n - 1)`. If `l` asks for more components than `min(n - 1, J)`, they are
+  dropped with a warning instead of an error.
+* `fdata2pc()`: works with a single component (`diag(d[l], nrow = length(l))`) and
+  truncates `ncomp` to `min(n - 1, J)` with a warning.
+* `fregre.pc()`, `fregre.basis()`, `fregre.pc.cv()`, `fregre.basis.cv()`: the hat matrix
+  `H` now includes the weights (and the intercept in `fregre.basis()`), and `sr2` and the
+  GCV criterion are weighted. `fregre.basis.cv()` names the coefficients of the selected
+  basis.
+* `fregre.basis()` with `lambda > 0` and `weights`: the coefficients were computed
+  without the weights (the fitted values used them).
+* `fregre.basis.cv()`: the penalty matrix was zero, so all values of `lambda` gave the
+  same CV value and the first one was selected.
+* `classif.gkam()`: the weights were passed as `weigths` and ignored with more than two
+  groups (`type = "1vsall"` and `"majority"`). Duplicated internal `kgam.H()` removed.
+* `create.pc.basis()` with `basis`: `values` and `varprop` used a component that
+  `fdata2pc()` does not return (`newd`) and were empty; they now use `d`. If no
+  component remains in `l`, an explicit error is given.
+* `fdata2pls()`: a numeric matrix as `fdataobj` failed (`fdataobj()` was called instead
+  of `fdata()`).
+* `fregre.pc()` with `lambda > 0`: unused computations based on `newd` removed.
+* `GCV.S()` with functional `y` and `trim > 0`: the trace of `S` was averaged over the
+  diagonal positions given by the indices of the retained curves instead of over all
+  discretization points. `GCCV.S()` with functional `y`: `trim` was ignored. Both affect
+  `optim.basis()` and `optim.np()` with `par.CV$trim > 0`.
+* `S.LLR()` and `S.LPR()`: the weights `w` multiplied the rows of `S`, which are then
+  normalized, so they had no effect; they are now case weights in the local fit (as in
+  `S.NW()`). With a one-column matrix as `tt`, the differences are now signed, as with a
+  vector (they were absolute values). `S.LCR()` ignored `Ker`. `S.NW()` with `h = NULL`
+  failed when the 15% quantile of the distances was 0; if all distances are 0, `h = 1`
+  is used.
+
+* `fdata.bootstrap()`: the `(1 - alpha)` quantile of the distances (`dband`) left out
+  tied values at the boundary and was `-Inf` when `floor((1 - alpha) * nb)` was 0.
+
+## Changes
+
+* `is.na.fdata()` is exported (it was only registered as the `is.na` method).
+* Documentation: names of the values returned by `outliers.depth.pond()` and
+  `outliers.depth.trim()` (`iteration`, `Dep`), the component `iter` of `fregre.gkam()`,
+  and the argument `norm` of `fdata2pc()` and `create.pc.basis()`, which is ignored.
+* Documentation of `fdata.bootstrap()`: the returned component is `resample` (not
+  `resamples`), `draw.control` uses three elements, the alias `fdata.bootstrap2` (no such
+  function) is removed and the examples use `\donttest`.
+
 # fda.usc 2.2.0 
 
 * Modification in several Rd fiels: Lost braces in itemize.
@@ -15,11 +95,6 @@
 * quantile.outliers.pond.r, `quantile_outliers.pond`  has been renamed to `quantile_outliers_pond`.
 * quantile.outliers.trim.r, `quantile_outliers.trim`  has been renamed to `quantile_outliers_trim`.
 * the `plot.lfdata` function is exported, no longer internal
-* `fdata.bootstrap()` gains the argument `par.metric` to control the metric used to
-  compute the bootstrap confidence ball (`par.metric$metric`, by default `metric.lp`;
-  the remaining components are passed to the metric). The `...` arguments are now
-  passed only to `statistic` and no longer to the metric: code that used `...` to
-  set metric arguments (e.g. `lp`) must now use `par.metric = list(lp = ...)`.
 
 
 # fda.usc 2.1.0 

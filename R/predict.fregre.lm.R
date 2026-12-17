@@ -32,8 +32,7 @@
 #' are introduced in the following items in the \code{data} list of \code{newx}
 #' argument.
 #' 
-#' @aliases predict.fregre.lm predict.fregre.plm predict.fregre.glm
-#' predict.fregre.gsam predict.fregre.gkam
+#' @aliases predict.fregre.lm predict.fregre.plm predict.fregre.glm predict.fregre.gsam predict.fregre.gkam
 #' @param object \code{fregre.lm}, \code{fregre.plm}, \code{fregre.glm},
 #' \code{fregre.gsam}\cr or \code{fregre.gkam} object.
 #' @param newx An optional data list in which to look for variables with which

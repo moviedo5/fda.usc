@@ -3,10 +3,7 @@
 #' 
 #' @description Central and dispersion measures for functional data.
 #' 
-#' @aliases func.mean.formula Descriptive func.mean func.trim.FM func.trim.mode
-#' func.trim.RP func.trim.RT func.trim.RPD func.med.FM func.med.mode
-#' func.med.RP func.med.RT func.med.RPD func.var func.trimvar.FM
-#' func.trimvar.mode func.trimvar.RP func.trimvar.RT func.trimvar.RPD
+#' @aliases func.mean.formula Descriptive func.mean func.trim.FM func.trim.mode func.trim.RP func.trim.RT func.trim.RPD func.med.FM func.med.mode func.med.RP func.med.RT func.med.RPD func.var func.trimvar.FM func.trimvar.mode func.trimvar.RP func.trimvar.RT func.trimvar.RPD
 #' @param formula a formula, such as y ~ group, where y is a fdata object to be
 #' split into groups according to the grouping variable group (usually a
 #' factor).

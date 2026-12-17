@@ -15,7 +15,7 @@ weights4class(x, type = c("equal", "inverse"))
 computes inverse probability weighting.
 }
 \seealso{
-Other performance: 
+Other performance:
 \code{\link{accuracy}}
 }
 \concept{performance}

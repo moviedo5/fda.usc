@@ -26,10 +26,9 @@ class.}
 
 \item{y}{Vector of scalar response with length \code{nn}.}
 
-\item{h}{Smoothing parameter or bandwidth of response \code{y}.}
+\item{h}{Smoothing parameter or bandwidth for explanatory functional data \code{fdataobj}. Its value is a quantile of the distances among objects.}
 
-\item{g}{Smoothing parameter or bandwidth of explanatory functional data
-\code{fdataobj}.}
+\item{g}{Smoothing parameter or bandwidth of response \code{y}. Its value is a proportion of the range.}
 
 \item{metric}{Metric function, by default \code{\link{metric.lp}}.}
 

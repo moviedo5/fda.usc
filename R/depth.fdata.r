@@ -52,8 +52,7 @@
 #' the kernel in the second one.
 #' }
 #' 
-#' @aliases Depth depth.FM depth.mode depth.RP depth.RPD depth.RT depth.FSD
-#' depth.KFSD
+#' @aliases Depth depth.FM depth.mode depth.RP depth.RPD depth.RT depth.FSD depth.KFSD
 #' @param fdataobj The set of new curves to evaluate the depth.
 #' \code{\link{fdata}} class object.
 #' @param fdataori The set of reference curves respect to which the depth is

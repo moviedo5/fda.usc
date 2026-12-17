@@ -52,7 +52,7 @@ the range of permissible values for the function argument.}
 
 \item{class.out}{=="fd" basisfd class, =="fdata" fdata class.}
 
-\item{norm}{If \code{TRUE} the norm of eigenvectors \code{basis} is 1.}
+\item{norm}{Ignored by \code{create.pc.basis()}. The principal components have unit L2 norm.}
 
 \item{basis}{"fd" basis object.}
 

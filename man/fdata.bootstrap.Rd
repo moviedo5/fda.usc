@@ -2,7 +2,6 @@
 % Please edit documentation in R/fdata.bootstrap.r
 \name{fdata.bootstrap}
 \alias{fdata.bootstrap}
-\alias{fdata.bootstrap2}
 \title{Bootstrap samples of a functional statistic}
 \usage{
 fdata.bootstrap(
@@ -34,11 +33,12 @@ of the sample variance matrix.}
 
 \item{draw}{If \code{TRUE}, plot the bootstrap samples and the statistic.}
 
-\item{draw.control}{List that it specifies the \code{col}, \code{lty} and
-\code{lwd} for objects: \code{fdataobj}, \code{statistic}, \code{IN} and
-\code{OUT}.}
+\item{draw.control}{List specifying the \code{col}, \code{lty} and
+\code{lwd} for objects: \code{fdataobj}, \code{statistic} and the bootstrap
+curves inside the confidence ball (\code{IN}).}
 
-\item{\dots}{Further arguments passed to \code{statistic}.}
+\item{\dots}{Further arguments passed to \code{statistic} (not to the metric,
+see \code{par.metric}).}
 
 \item{par.metric}{List of arguments for the metric used to compute the
 distances between the bootstrap replicates and the statistic. The
@@ -49,10 +49,11 @@ e.g. \code{par.metric = list(lp = 1)} or
 }
 \value{
 \itemize{
-\item \code{statistic}: \code{fdata} class object with the statistic estimate from \code{nb} bootstrap samples.
-\item \code{dband}: Bootstrap estimate of \code{(1-alpha)\%} distance.
+\item \code{statistic}: \code{fdata} class object with the statistic computed on the original sample.
+\item \code{dband}: Radius of the confidence ball, given by the ordered distance
+at position \code{max(1, floor((1 - alpha) * nb))}.
 \item \code{rep.dist}: Distance from every replicate.
-\item \code{resamples}: \code{fdata} class object with the bootstrap resamples.
+\item \code{resample}: \code{fdata} class object with the bootstrap resamples.
 \item \code{fdataobj}: \code{fdata} class object.
 }
 }
@@ -61,27 +62,28 @@ Provides bootstrap samples for functional data.
 }
 \details{
 The \code{\link{fdata.bootstrap}} computes a confidence ball using bootstrap in
-the following way: 
-\itemize{ 
+the following way:
+\itemize{
 \item Let \eqn{X_1(t),\ldots,X_n(t)}{X_1(t),...,X_n(t)} be the original data and
 \eqn{T=T(X_1(t),\ldots,X_n(t))}{T=T(X_1(t),...,X_n(t))} be the sample statistic.
 
 \item Calculate the \code{nb} bootstrap resamples
 \eqn{\left\{X_{1}^{*}(t),\cdots,X_n^*(t)\right\}}{(X*_1(t),...,X*_n(t))},
-using the following scheme: \eqn{X_i^*(t)=X_i(t)+Z(t)}{X*_i(t)=X_i(t)+Z(t)}, 
-where \eqn{Z(t)}{Z(t)} is normally distributed with mean 0 and covariance matrix
+using the following scheme: \eqn{X_i^*(t)=X_{I_i}(t)+Z_i(t)}{X*_i(t)=X_{I_i}(t)+Z_i(t)},
+where the indices are sampled uniformly with replacement and each
+\eqn{Z_i(t)} is independent and normally distributed with mean 0 and covariance matrix
 \eqn{\gamma\Sigma_x}{\gamma\Sigma_x}, where \eqn{\Sigma_x}{\Sigma_x} is the
-covariance matrix of \eqn{\left\{X_1(t),\ldots,X_n(t)\right\}}{(X*_1(t),...,X*_n(t))} 
-and \eqn{\gamma}{\gamma} is the smoothing parameter.  
+covariance matrix of \eqn{\left\{X_1(t),\ldots,X_n(t)\right\}}{(X_1(t),...,X_n(t))}
+and \eqn{\gamma}{\gamma} is the smoothing parameter.
 
 \item Let \eqn{T^{*j}=T(X^{*j}_1(t),...,X^{*j}_n(t))}{T^{*j}=T(X^{*j}_1(t),...,X^{*j}_n(t))}
-be the estimate using the \eqn{j} resample.  
+be the estimate using the \eqn{j} resample.
 
-\item Compute \eqn{d(T,T^{*j})}, \eqn{j=1,\ldots,nb}. Define the bootstrap 
-confidence ball of level \eqn{1-\alpha}{1-\alpha} as \eqn{CB(\alpha)=X\in E}{CB(\alpha)=X \in E} 
+\item Compute \eqn{d(T,T^{*j})}, \eqn{j=1,\ldots,nb}. Define the bootstrap
+confidence ball of level \eqn{1-\alpha}{1-\alpha} as \eqn{CB(\alpha)=X\in E}{CB(\alpha)=X \in E}
 such that \eqn{d(T,X)\leq d_{\alpha}}{d(T,X) \leq d_{\alpha}} being
 \eqn{d_{\alpha}}{d_{\alpha}} the quantile \eqn{(1-\alpha)}{(1-\alpha)} of the
-distances between the bootstrap resamples and the sample estimate. 
+distances between the bootstrap resamples and the sample estimate.
 }
 
 The \code{fdata.bootstrap} function allows us to define a statistic
@@ -91,22 +93,32 @@ calculated on the \code{nb} resamples, control the degree of smoothing by
 belonging to \eqn{CB(\alpha)}{CB(\alpha)}.  The \code{statistic} used by
 default is the mean (\code{\link{func.mean}}) but also other depth-based
 functions can be used (see \code{help(Descriptive)}).
+
+The resamples are computed with \code{foreach}, in parallel if a backend is
+registered (see \code{\link{ops.fda.usc}}). The resample indices and the
+smoothing noise are drawn in the main process, in the same order as in previous
+versions, so \code{set.seed()} gives the same resamples as before, also in
+parallel. If \code{statistic} uses random numbers (e.g. random projection
+depths), the parallel results depend on the backend.
 }
 \examples{
-\dontrun{
+\donttest{
 data(tecator)
-absorp<-tecator$absorp.fdata
-# Time consuming
-#Bootstrap for Trimmed Mean with depth mode
-out.boot=fdata.bootstrap(absorp,statistic=func.trim.FM,nb=200,draw=TRUE)
+absorp <- tecator$absorp.fdata
+# Bootstrap for Trimmed Mean with Fraiman-Muniz depth
+out.boot <- fdata.bootstrap(absorp, statistic = func.trim.FM, nb = 50,
+                            draw = TRUE)
 names(out.boot)
-#Bootstrap for Median with with depth mode
-control=list("col"=c("grey","blue","cyan"),"lty"=c(2,1,1),"lwd"=c(1,3,1))
-out.boot=fdata.bootstrap(absorp,statistic=func.med.mode,
-draw=TRUE,draw.control=control)
-#Bootstrap for Trimmed Mean with distances based on the second derivative
-out.boot=fdata.bootstrap(absorp,statistic=func.trim.FM,nb=200,draw=TRUE,
-par.metric=list(metric=semimetric.deriv,nderiv=2))
+# Bootstrap for Median with modal depth
+control <- list("col" = c("grey", "blue", "cyan"), "lty" = c(2, 1, 1),
+                "lwd" = c(1, 3, 1))
+out.boot <- fdata.bootstrap(absorp, statistic = func.med.mode, nb = 50,
+                            draw = TRUE, draw.control = control)
+# Bootstrap for Trimmed Mean with distances based on the second derivative
+out.boot <- fdata.bootstrap(absorp, statistic = func.trim.FM, nb = 50,
+                            draw = TRUE,
+                            par.metric = list(metric = semimetric.deriv,
+                                              nderiv = 2))
 }
 }
 \references{

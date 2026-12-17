@@ -30,9 +30,9 @@
 #' @return
 #'  \item{\code{outliers}}{ Indexes of functional outlier.}
 #'  \item{\code{dep.out}}{  Depth value of functional outlier.}
-#'  \item{\code{dep.out}}{  Iteration in which the  functional outlier is detected.}
+#'  \item{\code{iteration}}{  Iteration in which the functional outlier is detected.}
 #'  \item{\code{quantile}}{  Threshold for outlier detection.}
-#'  \item{\code{dep}}{  Depth value of functional data.}
+#'  \item{\code{Dep}}{  Depth value of functional data.}
 #'     
 #' @references
 #' Cuevas A, Febrero M, Fraiman R. 2006.  \emph{On the use of bootstrap for estimating functions with functional data}. Computational Statistics and Data Analysis 51: 1063-1074.

@@ -10,7 +10,7 @@ smo=0.05,ns=0.01,...){
  d=dfunc(x,trim=trim,...)$dep
  rid<-rank(d,ties.method="first")
  num.boot<-floor(trim*n)
- muestra.trim<-x[rid>=num.boot,]
+ muestra.trim<-x[rid>num.boot,]
  cuantiles<-numeric(nb)
  vv=var(dat)
  for (i in 1:nb){

@@ -22,8 +22,7 @@
 # \item The \code{\link{mdepth.MB}} calculates the Modified Band
 #depth (MB) of the points in \code{x} w.r.t. \code{xx}.  }
 #' }
-#' @aliases Depth.Multivariate mdepth.FM mdepth.HS mdepth.MhD mdepth.SD mdepth.LD
-#' mdepth.TD mdepth.RP mdepth.FSD mdepth.KFSD
+#' @aliases Depth.Multivariate mdepth.FM mdepth.HS mdepth.MhD mdepth.SD mdepth.LD mdepth.TD mdepth.RP mdepth.FSD mdepth.KFSD
 #' @param x is a set of points, a d-column matrix.
 #' @param xx is a d-dimension multivariate reference sample (a d-column matrix)
 #' where \code{x} points are evaluated.

@@ -2,8 +2,7 @@
 #' 
 #' @description Compute basis for functional data.
 #' 
-#' @aliases create.fdata.basis create.pc.basis create.pls.basis
-#' create.raw.fdata 
+#' @aliases create.fdata.basis create.pc.basis create.pls.basis create.raw.fdata
 #' @param fdataobj \code{\link{fdata}} class object.
 #' @param y Vector of response (scalar).
 #' @param l Vector of basis index.
@@ -11,7 +10,7 @@
 #' @param type.basis Type of basis (see create.basis function).
 #' @param rangeval A vector of length 2 giving the lower and upper limits of
 #' the range of permissible values for the function argument.
-#' @param norm If \code{TRUE} the norm of eigenvectors \code{basis} is 1.
+#' @param norm Ignored by \code{create.pc.basis()}. The principal components have unit L2 norm.
 #' @param class.out =="fd" basisfd class, =="fdata" fdata class.
 #' @param basis "fd" basis object.
 #' @param lambda Amount of penalization. Default value is 0, i.e. no
@@ -158,12 +157,18 @@ create.pc.basis<-function(fdataobj,l=1:5,norm=TRUE,basis=NULL,
  tt<-fdataobj$argvals
  rtt<-fdataobj$rangeval
  dropind=NULL
+ ncomp.max <- min(nrow(fdataobj) - 1, ncol(fdataobj))
+ if (any(l > ncomp.max)) {
+   warning("components in l greater than min(n - 1, length(argvals)) = ", ncomp.max, " are dropped")
+   l <- l[l <= ncomp.max]
+ }
+ if (!length(l)) stop("No principal components remain in l")
  if (lambda>0) pc <- fdata2pc(fdataobj,norm=norm,ncomp=max(l),lambda=lambda,P=P,...)
  else  pc <- fdata2pc(fdataobj,norm=norm,ncomp=max(l),...)
  
  vs<-pc$basis$data    
  lenl<-length(l) 
- pc.fdata<-pc$u[,l,drop=FALSE]%*%(diag(lenl)*pc$d[l])%*%vs[l,,drop=FALSE]
+ pc.fdata <- pc$coefs[, l, drop = FALSE] %*% vs[l, , drop = FALSE]
  pc.fdata<-sweep(pc.fdata,2,matrix(pc$mean$data,ncol=1),"+")
  basis.pc = pc$basis[l, ,drop=FALSE]
  rownames(basis.pc$data) <- paste("PC", l, sep = "")
@@ -191,7 +196,7 @@ create.pc.basis<-function(fdataobj,l=1:5,norm=TRUE,basis=NULL,
       out<-list()
       out$harmonics<-fdobj
       colnames(out$harmonics$coefs)<-rownames(fdataobj$data)
-      out$values<-pc$newd^2
+      out$values<-pc$d^2
       #out$scores<-pc$coefs[,l,drop=FALSE]
       #rownames(out$scores)<-rownames(fdataobj$data)
       out$coefs<-pc$coefs[,l,drop=FALSE]

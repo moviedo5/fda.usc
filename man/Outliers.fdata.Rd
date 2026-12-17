@@ -51,9 +51,9 @@ outliers.thres.lrt(fdataobj, nb = 200, smo = 0.05, trim = 0.1, ...)
 \value{
 \item{\code{outliers}}{ Indexes of functional outlier.}
  \item{\code{dep.out}}{  Depth value of functional outlier.}
- \item{\code{dep.out}}{  Iteration in which the  functional outlier is detected.}
+ \item{\code{iteration}}{  Iteration in which the functional outlier is detected.}
  \item{\code{quantile}}{  Threshold for outlier detection.}
- \item{\code{dep}}{  Depth value of functional data.}
+ \item{\code{Dep}}{  Depth value of functional data.}
 }
 \description{
 Procedure for detecting funcitonal outliers.

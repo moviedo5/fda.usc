@@ -11,7 +11,7 @@ fdata2pc(fdataobj, ncomp = 2, norm = TRUE, lambda = 0, P = c(0, 0, 1), ...)
 
 \item{ncomp}{Number of principal components.}
 
-\item{norm}{=TRUE the norm of eigenvectors \code{(rotation)} is 1.}
+\item{norm}{Retained for compatibility and ignored. The eigenfunctions have unit L2 norm.}
 
 \item{lambda}{Amount of penalization. Default value is 0, i.e. no
 penalization is used.}

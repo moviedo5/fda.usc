@@ -8,9 +8,7 @@
 #' \item \code{...}  fdata objects of class \code{fdata} with n rows.
 #' }
 #' 
-#' @aliases ldata c.ldata  is.ldata names.ldata [.ldata plot.ldata subset.ldata
-#' ldata.cen  mean.ldata mean.fdata NCOL.ldata NROW.ldata ncol.ldata nrow.ldata
-#' Ops.ldata Math.ldata Summary.ldata
+#' @aliases ldata c.ldata is.ldata names.ldata [.ldata plot.ldata subset.ldata ldata.cen mean.ldata mean.fdata NCOL.ldata NROW.ldata ncol.ldata nrow.ldata Ops.ldata Math.ldata Summary.ldata
 # mean.mfdata is.mfdata nrow.mfdata mfdata.cen
 #' @param ldata,x object of class \code{ldata}
 # @param f index of observations

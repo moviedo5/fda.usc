@@ -206,11 +206,12 @@ rtt<-fdataobj[["rangeval"]]
   W<-diag(weights)
 if (lambda==0) {
 #       S=Z%*%solve(t(Z)%*%Z)%*%t(Z)
-    S<-t(Z)%*%W%*%Z
+    Z1<-cbind(1,Z)
+    S<-t(Z1)%*%W%*%Z1
     Lmat    <- chol(S)          
     Lmatinv <- solve(Lmat)
     SS<- Lmatinv %*% t(Lmatinv) 
-    S<-Z%*%SS%*%t(Z)%*%W
+    S<-Z1%*%SS%*%t(Z1)%*%W
        yp2=S%*%y
        response="y"
        pf <- paste(response, "~", sep = "")
@@ -224,11 +225,11 @@ if (lambda==0) {
        a.est<-object.lm$coefficients[1]
        df=sum(diag(S))
        rdf<-n-sum(diag(S))
-       sr2 <- sum(e^2)/ rdf
+       sr2 <- sum(weights*e^2)/ rdf
        Vp<-sr2*SS 
        r2 <- 1 - sum(e^2)/sum(ycen^2)
        r2.adj<- 1 - (1 - r2) * ((n -    1)/ rdf)
-       GCV <- sum(e^2)/(n - df)^2
+       GCV <- sum(weights*e^2)/(n - df)^2
 	     coefficients<-object.lm$coefficients
 }
 else {
@@ -247,11 +248,11 @@ else {
        S <- Z%*%Sb2%*%W
        yp <- S%*%y
        e <- y - yp                   
-       b.est=Sb2%*%y
+       b.est=Sb2%*%W%*%y
        beta.est=fd(b.est[-1,1],basis.b)
        df=sum(diag(S))   
        rdf <- n-sum(diag(S))
-       sr2 <- sum(e^2)/ rdf
+       sr2 <- sum(weights*e^2)/ rdf
        r2 <- 1 - sum(e^2)/sum(ycen^2)
        Vp <- sr2*Cinv       
 #       bet<-Cinv%*%DD
@@ -259,7 +260,7 @@ else {
        #beta.est2=fd(b.est2[-1,1]*diff(rtt),basis.b)
 
        r2.adj<- 1 - (1 - r2) * ((n -    1)/ rdf)
-       GCV <- sum(e^2)/(n - df)^2
+       GCV <- sum(weights*e^2)/(n - df)^2
        object.lm=list()
        object.lm$coefficients<-drop(b.est)
        object.lm$residuals<-drop(e)
